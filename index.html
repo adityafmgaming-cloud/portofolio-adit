@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portofolio | Aditya Ferdiansyah Pratama</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --blue-50: #EFF6FF;
+    --blue-100: #DBEAFE;
+    --blue-200: #BFDBFE;
+    --blue-400: #60A5FA;
+    --blue-500: #3B82F6;
+    --blue-600: #2563EB;
+    --blue-700: #1D4ED8;
+    --blue-900: #1E3A8A;
+    --gray-50: #F8FAFC;
+    --gray-100: #F1F5F9;
+    --gray-200: #E2E8F0;
+    --gray-300: #CBD5E1;
+    --gray-400: #94A3B8;
+    --gray-500: #64748B;
+    --gray-600: #475569;
+    --gray-700: #334155;
+    --gray-800: #1E293B;
+    --gray-900: #0F172A;
+    --white: #FFFFFF;
+    --accent: #0EA5E9;
+    --accent-light: #E0F2FE;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--gray-50);
+    color: var(--gray-800);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--gray-200);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.25rem;
+    color: var(--blue-700);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.875rem; font-weight: 500;
+    color: var(--gray-600);
+    transition: color 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .nav-links a:hover { color: var(--blue-600); }
+  .nav-cta {
+    background: var(--blue-600); color: white;
+    padding: 0.45rem 1.1rem; border-radius: 8px;
+    font-size: 0.85rem; font-weight: 500; text-decoration: none;
+    transition: background 0.2s;
+  }
+  .nav-cta:hover { background: var(--blue-700); color: white; }
+  .hamburger { display: none; font-size: 1.4rem; cursor: pointer; color: var(--gray-700); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    background: linear-gradient(135deg, var(--white) 0%, var(--blue-50) 60%, #EFF6FF 100%);
+    position: relative; overflow: hidden;
+  }
+  #hero::before {
+    content: '';
+    position: absolute; top: -80px; right: -80px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(59,130,246,0.08) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  #hero::after {
+    content: '';
+    position: absolute; bottom: -100px; left: -60px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(14,165,233,0.06) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+  .hero-inner {
+    max-width: 1100px; margin: 0 auto; width: 100%;
+    display: grid; grid-template-columns: 1fr 380px;
+    gap: 4rem; align-items: center; position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--accent-light); color: var(--blue-700);
+    padding: 0.35rem 0.9rem; border-radius: 100px;
+    font-size: 0.8rem; font-weight: 500; margin-bottom: 1.25rem;
+    border: 1px solid var(--blue-200);
+  }
+  .hero-badge i { font-size: 0.75rem; }
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--gray-900); margin-bottom: 1rem;
+    letter-spacing: -1.5px;
+  }
+  h1 .highlight {
+    color: var(--blue-600);
+    position: relative;
+  }
+  .hero-sub {
+    font-size: 1.05rem; color: var(--gray-600); font-weight: 300;
+    max-width: 520px; margin-bottom: 2rem; line-height: 1.8;
+  }
+  .hero-sub strong { color: var(--gray-700); font-weight: 500; }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--blue-600); color: white;
+    padding: 0.75rem 1.6rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+    box-shadow: 0 4px 14px rgba(37,99,235,0.25);
+  }
+  .btn-primary:hover { background: var(--blue-700); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,99,235,0.3); }
+  .btn-outline {
+    background: transparent; color: var(--blue-600);
+    padding: 0.75rem 1.6rem; border-radius: 10px;
+    font-size: 0.9rem; font-weight: 500; text-decoration: none;
+    border: 1.5px solid var(--blue-300);
+    transition: all 0.2s; display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-outline:hover { background: var(--blue-50); border-color: var(--blue-400); }
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 2.5rem; padding-top: 2rem;
+    border-top: 1px solid var(--gray-200);
+  }
+  .stat-item { text-align: left; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem; font-weight: 800; color: var(--gray-900);
+    letter-spacing: -1px;
+  }
+  .stat-label { font-size: 0.78rem; color: var(--gray-500); }
+
+  /* PHOTO CARD */
+  .hero-photo-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2rem;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.08), 0 4px 16px rgba(59,130,246,0.1);
+    border: 1px solid var(--gray-200);
+    position: relative;
+  }
+  .hero-photo-card::before {
+    content: '';
+    position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px;
+    background: var(--blue-100); border-radius: 24px; z-index: -1;
+  }
+  .photo-placeholder {
+    width: 100%; aspect-ratio: 1;
+    background: linear-gradient(135deg, var(--blue-50) 0%, var(--blue-100) 100%);
+    border-radius: 16px; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.75rem;
+    border: 2px dashed var(--blue-200);
+    margin-bottom: 1.25rem;
+  }
+  .photo-placeholder i { font-size: 3.5rem; color: var(--blue-300); }
+  .photo-placeholder p { font-size: 0.8rem; color: var(--blue-400); font-weight: 500; }
+  .photo-name {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 1.1rem; color: var(--gray-900);
+    text-align: center; margin-bottom: 0.25rem;
+  }
+  .photo-role {
+    text-align: center; font-size: 0.82rem; color: var(--gray-500);
+    margin-bottom: 1rem;
+  }
+  .photo-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; justify-content: center; }
+  .tag {
+    background: var(--blue-50); color: var(--blue-700);
+    padding: 0.25rem 0.65rem; border-radius: 100px;
+    font-size: 0.72rem; font-weight: 500; border: 1px solid var(--blue-100);
+  }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 5%; }
+  .section-inner { max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--blue-600); margin-bottom: 0.75rem;
+  }
+  .section-label::before {
+    content: ''; display: block; width: 20px; height: 2px; background: var(--blue-500); border-radius: 2px;
+  }
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.7rem, 3vw, 2.4rem);
+    font-weight: 800; color: var(--gray-900);
+    letter-spacing: -1px; line-height: 1.2;
+    margin-bottom: 1rem;
+  }
+  .section-desc { font-size: 0.95rem; color: var(--gray-500); max-width: 540px; margin-bottom: 3rem; }
+
+  /* ── TENTANG SAYA ── */
+  #about { background: var(--white); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start;
+  }
+  .info-row {
+    display: flex; gap: 1rem; padding: 0.9rem 0;
+    border-bottom: 1px solid var(--gray-100);
+  }
+  .info-row:last-child { border-bottom: none; }
+  .info-icon {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: var(--blue-50); display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; color: var(--blue-600); font-size: 0.85rem;
+  }
+  .info-label { font-size: 0.78rem; color: var(--gray-400); margin-bottom: 0.1rem; }
+  .info-val { font-size: 0.9rem; font-weight: 500; color: var(--gray-800); }
+  .about-text p {
+    font-size: 0.95rem; color: var(--gray-600); margin-bottom: 1rem; line-height: 1.8;
+  }
+  .about-text .quote-block {
+    background: var(--blue-50); border-left: 3px solid var(--blue-500);
+    padding: 1rem 1.25rem; border-radius: 0 12px 12px 0;
+    font-size: 0.92rem; color: var(--blue-800); font-style: italic;
+    margin: 1.25rem 0;
+  }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--gray-50); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+  .skill-card {
+    background: var(--white); border-radius: 16px;
+    padding: 1.5rem; border: 1px solid var(--gray-200);
+    transition: all 0.25s;
+  }
+  .skill-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(37,99,235,0.1); border-color: var(--blue-200); }
+  .skill-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    background: var(--blue-50); display: flex; align-items: center; justify-content: center;
+    color: var(--blue-600); font-size: 1.2rem; margin-bottom: 1rem;
+    border: 1px solid var(--blue-100);
+  }
+  .skill-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--gray-800); margin-bottom: 0.35rem; }
+  .skill-desc { font-size: 0.83rem; color: var(--gray-500); margin-bottom: 1rem; line-height: 1.6; }
+  .skill-bar-wrap { background: var(--gray-100); border-radius: 100px; height: 6px; overflow: hidden; }
+  .skill-bar { height: 100%; border-radius: 100px; background: linear-gradient(90deg, var(--blue-500), var(--accent)); transition: width 1.2s ease; }
+  .skill-pct { font-size: 0.75rem; color: var(--gray-400); margin-top: 0.4rem; text-align: right; }
+
+  /* ── PROYEK ── */
+  #projects { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 1.5rem; }
+  .project-card {
+    border-radius: 16px; border: 1px solid var(--gray-200);
+    overflow: hidden; transition: all 0.25s;
+    background: var(--white);
+  }
+  .project-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.08); }
+  .project-banner {
+    height: 130px;
+    background: linear-gradient(135deg, var(--blue-600) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .project-banner::after {
+    content: '';
+    position: absolute; bottom: -20px; right: -20px;
+    width: 100px; height: 100px;
+    background: rgba(255,255,255,0.07);
+    border-radius: 50%;
+  }
+  .project-banner i { font-size: 2.8rem; color: rgba(255,255,255,0.85); position: relative; z-index: 1; }
+  .project-banner.green { background: linear-gradient(135deg, #059669, #10B981); }
+  .project-banner.purple { background: linear-gradient(135deg, #7C3AED, #A78BFA); }
+  .project-banner.orange { background: linear-gradient(135deg, #D97706, #F59E0B); }
+  .project-banner.red { background: linear-gradient(135deg, #DC2626, #F87171); }
+  .project-body { padding: 1.25rem; }
+  .project-type {
+    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--blue-500); margin-bottom: 0.35rem;
+  }
+  .project-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem; color: var(--gray-900); margin-bottom: 0.4rem; }
+  .project-desc { font-size: 0.83rem; color: var(--gray-500); line-height: 1.6; margin-bottom: 0.85rem; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .project-tag {
+    background: var(--gray-100); color: var(--gray-600);
+    padding: 0.2rem 0.55rem; border-radius: 6px;
+    font-size: 0.72rem; font-weight: 500;
+  }
+
+  /* ── GALERI ── */
+  #gallery { background: var(--gray-50); }
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+  .gallery-item {
+    border-radius: 14px; overflow: hidden;
+    background: var(--white); border: 1px solid var(--gray-200);
+    cursor: pointer; transition: all 0.25s;
+  }
+  .gallery-item:hover { transform: scale(1.02); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+  .gallery-thumb {
+    height: 160px;
+    background: linear-gradient(135deg, var(--blue-50), var(--blue-100));
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; gap: 0.5rem;
+  }
+  .gallery-thumb i { font-size: 2.4rem; color: var(--blue-300); }
+  .gallery-thumb.v2 { background: linear-gradient(135deg, #F0FDF4, #DCFCE7); }
+  .gallery-thumb.v2 i { color: #86EFAC; }
+  .gallery-thumb.v3 { background: linear-gradient(135deg, #FFF7ED, #FFEDD5); }
+  .gallery-thumb.v3 i { color: #FBB07A; }
+  .gallery-thumb.v4 { background: linear-gradient(135deg, #FDF4FF, #FAE8FF); }
+  .gallery-thumb.v4 i { color: #D8B4FE; }
+  .gallery-caption { padding: 0.75rem 1rem; }
+  .gallery-caption p { font-size: 0.82rem; font-weight: 500; color: var(--gray-700); margin-bottom: 0.15rem; }
+  .gallery-caption span { font-size: 0.72rem; color: var(--gray-400); }
+
+  /* ── KONTAK ── */
+  #contact {
+    background: var(--gray-900);
+    color: var(--white);
+  }
+  #contact h2 { color: var(--white); }
+  #contact .section-label { color: var(--blue-400); }
+  #contact .section-label::before { background: var(--blue-400); }
+  #contact .section-desc { color: var(--gray-400); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: start; }
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+    padding: 1.25rem; border-radius: 16px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    margin-bottom: 1rem; transition: all 0.2s;
+  }
+  .contact-item:hover { background: rgba(255,255,255,0.07); }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    background: rgba(59,130,246,0.2); display: flex; align-items: center; justify-content: center;
+    color: var(--blue-400); font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-label { font-size: 0.75rem; color: var(--gray-500); margin-bottom: 0.2rem; letter-spacing: 0.04em; }
+  .contact-val { font-size: 0.9rem; font-weight: 500; color: var(--gray-200); word-break: break-all; }
+  .contact-cta {
+    background: var(--blue-600); color: var(--white);
+    padding: 1.1rem 1.8rem; border-radius: 12px; text-align: center;
+    display: block; text-decoration: none; font-weight: 600;
+    transition: all 0.2s; margin-top: 2rem;
+    box-shadow: 0 4px 20px rgba(37,99,235,0.35);
+  }
+  .contact-cta:hover { background: var(--blue-500); transform: translateY(-2px); }
+  .contact-quote {
+    font-size: 1.15rem; font-style: italic; color: var(--gray-400);
+    line-height: 1.8; border-left: 2px solid var(--blue-700);
+    padding-left: 1.25rem; margin-bottom: 2rem;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--gray-900); border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 1.5rem 5%; text-align: center;
+    font-size: 0.82rem; color: var(--gray-600);
+  }
+
+  /* ── MOBILE ── */
+  @media (max-width: 768px) {
+    nav { padding: 0 4%; }
+    .nav-links, .nav-cta { display: none; }
+    .hamburger { display: block; }
+    .mobile-menu {
+      display: none; position: fixed; top: 64px; left: 0; right: 0;
+      background: var(--white); border-bottom: 1px solid var(--gray-200);
+      padding: 1rem 4%; flex-direction: column; gap: 0.75rem; z-index: 99;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 0.95rem; font-weight: 500; color: var(--gray-700);
+      text-decoration: none; padding: 0.6rem 0;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .hero-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .hero-photo-card { max-width: 300px; margin: 0 auto; }
+    .hero-stats { gap: 1.25rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    section { padding: 60px 4%; }
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-in {
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* scrollbar */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--blue-300); border-radius: 10px; }
+</style>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+  <div class="nav-logo">AdityaFerdian<span>.</span></div>
+  <ul class="nav-links">
+    <li><a href="#hero">Beranda</a></li>
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#gallery">Galeri</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hubungi Saya</a>
+  <div class="hamburger" onclick="toggleMenu()"><i class="fas fa-bars"></i></div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#hero" onclick="closeMenu()">Beranda</a>
+  <a href="#about" onclick="closeMenu()">Tentang Saya</a>
+  <a href="#skills" onclick="closeMenu()">Keahlian</a>
+  <a href="#projects" onclick="closeMenu()">Proyek</a>
+  <a href="#gallery" onclick="closeMenu()">Galeri</a>
+  <a href="#contact" onclick="closeMenu()">Kontak</a>
+</div>
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-content fade-in">
+      <div class="hero-badge">
+        <i class="fas fa-wifi"></i>
+        Pelajar Teknik Komputer dan Jaringan
+      </div>
+      <h1>
+        Halo, Saya<br>
+        <span class="highlight">Aditya Ferdiansyah</span>
+      </h1>
+      <p class="hero-sub">
+        Saya adalah pelajar yang memiliki <strong>minat besar di bidang teknologi jaringan</strong> dan sistem komputer. Saya terus belajar mengembangkan keterampilan di dunia IT melalui praktik, proyek, dan pengalaman langsung.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn-primary">
+          <i class="fas fa-folder-open"></i> Lihat Proyek
+        </a>
+        <a href="#contact" class="btn-outline">
+          <i class="fas fa-envelope"></i> Kontak Saya
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">6+</div>
+          <div class="stat-label">Keahlian Teknis</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">5+</div>
+          <div class="stat-label">Proyek Praktik</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">2th</div>
+          <div class="stat-label">Tahun Belajar IT</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-photo-card fade-in" style="transition-delay:0.2s">
+      <img src="foto-profil.jpg" style="width:100%; border-radius:16px; display:block;">
+      <div class="photo-name">Aditya Ferdiansyah Pratama</div>
+      </div>
+      <div class="photo-role">Pelajar TKJ · SMK Texmaco Semarang</div>
+      <div class="photo-tags">
+        <span class="tag"><i class="fas fa-network-wired"></i> Jaringan</span>
+        <span class="tag"><i class="fas fa-server"></i> Server</span>
+        <span class="tag"><i class="fab fa-linux"></i> Linux</span>
+        <span class="tag"><i class="fas fa-database"></i> Database</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TENTANG SAYA ── -->
+<section id="about">
+  <div class="section-inner">
+    <div class="section-label">Tentang Saya</div>
+    <h2>Kenali Lebih Jauh</h2>
+    <p class="section-desc">Biodata singkat dan informasi mengenai latar belakang pendidikan serta minat saya di dunia teknologi.</p>
+    <div class="about-grid">
+      <div class="about-info fade-in">
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-user"></i></div>
+          <div>
+            <div class="info-label">Nama Lengkap</div>
+            <div class="info-val">Aditya Ferdiansyah Pratama</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-school"></i></div>
+          <div>
+            <div class="info-label">Sekolah</div>
+            <div class="info-val">SMK Texmaco Semarang — Jurusan TKJ</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-map-marker-alt"></i></div>
+          <div>
+            <div class="info-label">Kota</div>
+            <div class="info-val">Kendal, Jawa Tengah</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-heart"></i></div>
+          <div>
+            <div class="info-label">Minat Utama</div>
+            <div class="info-val">Jaringan Komputer, Server, Linux, IT Support</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-graduation-cap"></i></div>
+          <div>
+            <div class="info-label">Tujuan Belajar</div>
+            <div class="info-val">Menjadi Network/System Engineer profesional</div>
+          </div>
+        </div>
+        <div class="info-row">
+          <div class="info-icon"><i class="fas fa-language"></i></div>
+          <div>
+            <div class="info-label">Bahasa</div>
+            <div class="info-val">Indonesia, Inggris (Dasar)</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-text fade-in" style="transition-delay:0.15s">
+        <p>Saya adalah pelajar aktif jurusan <strong>Teknik Komputer dan Jaringan (TKJ)</strong> yang memiliki ketertarikan tinggi terhadap dunia infrastruktur IT, khususnya di bidang jaringan komputer dan administrasi server.</p>
+        <div class="quote-block">
+          "Bagi saya, teknologi bukan sekadar pelajaran — ini adalah passion. Setiap konfigurasi yang berhasil, setiap server yang berjalan lancar, memberi kepuasan tersendiri."
+        </div>
+        <p>Saya aktif berlatih melalui praktik langsung di laboratorium sekolah, mengerjakan proyek nyata, dan terus memperbarui pengetahuan melalui sumber belajar online. Saya percaya bahwa pengalaman langsung adalah guru terbaik dalam dunia IT.</p>
+        <p>Tujuan jangka panjang saya adalah menjadi seorang <strong>Network/System Administrator</strong> yang kompeten dan mampu memberikan solusi nyata bagi kebutuhan infrastruktur teknologi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ── -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-label">Keahlian</div>
+    <h2>Skill Teknis Saya</h2>
+    <p class="section-desc">Kemampuan yang telah saya pelajari dan kembangkan selama menempuh pendidikan di jurusan TKJ.</p>
+    <div class="skills-grid">
+
+      <div class="skill-card fade-in">
+        <div class="skill-icon"><i class="fas fa-server"></i></div>
+        <div class="skill-name">Instalasi Server</div>
+        <div class="skill-desc">Instalasi dan konfigurasi dedicated server, meliputi setup OS, manajemen layanan, dan pengaturan akses.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="80%" style="width:0"></div></div>
+        <div class="skill-pct">80%</div>
+      </div>
+
+      <div class="skill-card fade-in" style="transition-delay:0.05s">
+        <div class="skill-icon"><i class="fas fa-network-wired"></i></div>
+        <div class="skill-name">Konfigurasi Jaringan</div>
+        <div class="skill-desc">Desain dan konfigurasi jaringan LAN/WAN, subnetting, routing, dan switching menggunakan perangkat nyata maupun simulasi.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="85%" style="width:0"></div></div>
+        <div class="skill-pct">85%</div>
+      </div>
+
+      <div class="skill-card fade-in" style="transition-delay:0.1s">
+        <div class="skill-icon"><i class="fas fa-database"></i></div>
+        <div class="skill-name">Database Dasar</div>
+        <div class="skill-desc">Pembuatan dan pengelolaan database menggunakan MySQL, termasuk query dasar, relasi tabel, dan manajemen pengguna.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="70%" style="width:0"></div></div>
+        <div class="skill-pct">70%</div>
+      </div>
+
+      <div class="skill-card fade-in" style="transition-delay:0.15s">
+        <div class="skill-icon"><i class="fab fa-linux"></i></div>
+        <div class="skill-name">Linux</div>
+        <div class="skill-desc">Penggunaan sistem operasi Linux (Debian, Ubuntu) untuk administrasi server, manajemen paket, dan scripting dasar terminal.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="75%" style="width:0"></div></div>
+        <div class="skill-pct">75%</div>
+      </div>
+
+      <div class="skill-card fade-in" style="transition-delay:0.2s">
+        <div class="skill-icon"><i class="fas fa-envelope-open-text"></i></div>
+        <div class="skill-name">Mail Server</div>
+        <div class="skill-desc">Konfigurasi mail server menggunakan Postfix, Dovecot, dan Roundcube untuk layanan email internal jaringan lokal.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="72%" style="width:0"></div></div>
+        <div class="skill-pct">72%</div>
+      </div>
+
+      <div class="skill-card fade-in" style="transition-delay:0.25s">
+        <div class="skill-icon"><i class="fas fa-tools"></i></div>
+        <div class="skill-name">Troubleshooting Komputer</div>
+        <div class="skill-desc">Identifikasi dan penyelesaian masalah hardware maupun software pada komputer, termasuk recovery data dan reinstalasi sistem.</div>
+        <div class="skill-bar-wrap"><div class="skill-bar" data-width="88%" style="width:0"></div></div>
+        <div class="skill-pct">88%</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROYEK ── -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-label">Pengalaman & Proyek</div>
+    <h2>Apa yang Pernah Saya Kerjakan</h2>
+    <p class="section-desc">Proyek dan praktik yang telah saya selesaikan sebagai bagian dari pembelajaran di jurusan TKJ.</p>
+    <div class="projects-grid">
+
+      <div class="project-card fade-in">
+        <div class="project-banner">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Praktik Lab</div>
+          <div class="project-title">Konfigurasi Mail Server</div>
+          <div class="project-desc">Mengkonfigurasi layanan mail server lengkap menggunakan Postfix dan Dovecot di atas sistem Linux Debian untuk jaringan lokal sekolah.</div>
+          <div class="project-tags">
+            <span class="project-tag">Postfix</span>
+            <span class="project-tag">Dovecot</span>
+            <span class="project-tag">Roundcube</span>
+            <span class="project-tag">Debian</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" style="transition-delay:0.08s">
+        <div class="project-banner green">
+          <i class="fas fa-database"></i>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Tugas Sekolah</div>
+          <div class="project-title">Pembuatan Database MySQL</div>
+          <div class="project-desc">Merancang dan mengimplementasikan database relasional menggunakan MySQL untuk sistem manajemen data sederhana dengan beberapa tabel dan relasi.</div>
+          <div class="project-tags">
+            <span class="project-tag">MySQL</span>
+            <span class="project-tag">SQL Query</span>
+            <span class="project-tag">phpMyAdmin</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" style="transition-delay:0.16s">
+        <div class="project-banner purple">
+          <i class="fas fa-server"></i>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Praktik Lab</div>
+          <div class="project-title">Instalasi Dedicated Server</div>
+          <div class="project-desc">Proses instalasi dan setup dedicated server dari awal, mulai dari instalasi OS Linux, konfigurasi jaringan, hingga pengaturan layanan web server.</div>
+          <div class="project-tags">
+            <span class="project-tag">Linux</span>
+            <span class="project-tag">Apache</span>
+            <span class="project-tag">Nginx</span>
+            <span class="project-tag">SSH</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" style="transition-delay:0.24s">
+        <div class="project-banner orange">
+          <i class="fas fa-globe"></i>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Tugas Sekolah</div>
+          <div class="project-title">Pembuatan Website Sederhana</div>
+          <div class="project-desc">Membuat halaman website statis menggunakan HTML dan CSS sebagai bagian dari tugas pengenalan pengembangan web di sekolah.</div>
+          <div class="project-tags">
+            <span class="project-tag">HTML</span>
+            <span class="project-tag">CSS</span>
+            <span class="project-tag">Responsive</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" style="transition-delay:0.32s">
+        <div class="project-banner red">
+          <i class="fas fa-network-wired"></i>
+        </div>
+        <div class="project-body">
+          <div class="project-type">Praktik Jaringan</div>
+          <div class="project-title">Konfigurasi Routing & Switching</div>
+          <div class="project-desc">Konfigurasi router dan switch untuk membangun topologi jaringan dengan VLAN, routing statis, dan DHCP server.</div>
+          <div class="project-tags">
+            <span class="project-tag">Cisco</span>
+            <span class="project-tag">VLAN</span>
+            <span class="project-tag">DHCP</span>
+            <span class="project-tag">Routing</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="project-card fade-in" style="transition-delay:0.4s">
+        <div class="project-banner" style="background: linear-gradient(135deg, #0F4C81, #1e6ec2)">
+          <i class="fas fa-building"></i>
+        </div>
+        <div class="project-body">
+          <div class="project-type">PKL / Magang</div>
+          <div class="project-title">Pengalaman Praktik Kerja Lapangan</div>
+          <div class="project-desc">Praktik kerja di [nama perusahaan/instansi], membantu tim IT dalam maintenance jaringan, troubleshooting, dan dukungan teknis sehari-hari.</div>
+          <div class="project-tags">
+            <span class="project-tag">IT Support</span>
+            <span class="project-tag">Maintenance</span>
+            <span class="project-tag">Networking</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── GALERI ── -->
+<section id="gallery">
+  <div class="section-inner">
+    <div class="section-label">Galeri</div>
+    <h2>Dokumentasi Kegiatan</h2>
+    <p class="section-desc">Momen dan dokumentasi selama kegiatan belajar, praktik lab, dan kegiatan IT di sekolah.</p>
+    <div class="gallery-grid">
+
+      <div class="gallery-item fade-in">
+        <div class="gallery-thumb">
+          <i class="fas fa-chalkboard-teacher"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Praktik Lab Jaringan</p>
+          <span>Konfigurasi switch & router</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.05s">
+        <div class="gallery-thumb v2">
+          <i class="fas fa-terminal"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Setup Linux Server</p>
+          <span>Instalasi & konfigurasi Debian</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.1s">
+        <div class="gallery-thumb v3">
+          <i class="fas fa-tools"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Troubleshooting Komputer</p>
+          <span>Perbaikan hardware & software</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.15s">
+        <div class="gallery-thumb v4">
+          <i class="fas fa-project-diagram"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Presentasi Jaringan</p>
+          <span>Desain topologi jaringan</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.2s">
+        <div class="gallery-thumb">
+          <i class="fas fa-envelope"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Praktik Mail Server</p>
+          <span>Konfigurasi Postfix & Dovecot</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.25s">
+        <div class="gallery-thumb v2">
+          <i class="fas fa-briefcase"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Kegiatan PKL</p>
+          <span>Pengalaman magang IT</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.3s">
+        <div class="gallery-thumb v3">
+          <i class="fas fa-database"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Praktik Database</p>
+          <span>Pembuatan tabel & query MySQL</span>
+        </div>
+      </div>
+
+      <div class="gallery-item fade-in" style="transition-delay:0.35s">
+        <div class="gallery-thumb v4">
+          <i class="fas fa-users"></i>
+        </div>
+        <div class="gallery-caption">
+          <p>Kegiatan Kelompok</p>
+          <span>Kolaborasi proyek IT</span>
+        </div>
+      </div>
+
+    </div>
+    <p style="text-align:center; margin-top:2rem; font-size:0.85rem; color:var(--gray-400);">
+      <i class="fas fa-info-circle"></i> Ganti placeholder di atas dengan foto dokumentasi asli Anda
+    </p>
+  </div>
+</section>
+
+<!-- ── KONTAK ── -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-label">Kontak</div>
+    <h2>Mari Terhubung</h2>
+    <p class="section-desc">Jangan ragu untuk menghubungi saya melalui salah satu saluran di bawah ini.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="contact-quote">
+          "Saya terbuka untuk peluang belajar, kolaborasi proyek, maupun sekadar berdiskusi tentang teknologi. Mari saling berbagi ilmu!"
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">adityaferdiansyah343@email.com</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fab fa-instagram"></i></div>
+          <div>
+            <div class="contact-label">Instagram</div>
+            <div class="contact-val">@perdyanshh_</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon"><i class="fas fa-phone"></i></div>
+          <div>
+            <div class="contact-label">WhatsApp / Telepon</div>
+            <div class="contact-val">+62 85747443475</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="background:rgba(255,255,255,0.04); border:1px solid rgba(255,255,255,0.08); border-radius:20px; padding:2rem;">
+          <h3 style="font-family:'Syne',sans-serif; font-weight:700; color:white; margin-bottom:1rem; font-size:1.1rem;">Kirim Pesan</h3>
+          <div style="margin-bottom:1rem;">
+            <label style="font-size:0.8rem; color:var(--gray-500); display:block; margin-bottom:0.4rem;">Nama Lengkap</label>
+            <input type="text" placeholder="Masukkan nama Anda" style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:0.7rem 1rem; color:white; font-size:0.9rem; font-family:'DM Sans',sans-serif; outline:none;">
+          </div>
+          <div style="margin-bottom:1rem;">
+            <label style="font-size:0.8rem; color:var(--gray-500); display:block; margin-bottom:0.4rem;">Email</label>
+            <input type="email" placeholder="email@contoh.com" style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:0.7rem 1rem; color:white; font-size:0.9rem; font-family:'DM Sans',sans-serif; outline:none;">
+          </div>
+          <div style="margin-bottom:1.5rem;">
+            <label style="font-size:0.8rem; color:var(--gray-500); display:block; margin-bottom:0.4rem;">Pesan</label>
+            <textarea rows="4" placeholder="Tulis pesan Anda di sini..." style="width:100%; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); border-radius:10px; padding:0.7rem 1rem; color:white; font-size:0.9rem; font-family:'DM Sans',sans-serif; outline:none; resize:vertical;"></textarea>
+          </div>
+          <a href="mailto:adityaferdiansyah343@email.com" class="contact-cta">
+            <i class="fas fa-paper-plane"></i> Kirim Pesan
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Dibuat dengan <i class="fas fa-heart" style="color:#F87171"></i> oleh <strong style="color:var(--gray-400)">Nama Kamu</strong> — Pelajar TKJ &copy; 2025</p>
+</footer>
+
+<script>
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// Intersection Observer for fade-in animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate skill bars
+      const bar = entry.target.querySelector('.skill-bar');
+      if (bar) {
+        setTimeout(() => {
+          bar.style.width = bar.getAttribute('data-width');
+        }, 200);
+      }
+    }
+  });
+}, { threshold: 0.12 });
+
+document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+// Active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (window.scrollY >= s.offsetTop - 80) current = s.id;
+  });
+  navLinks.forEach(a => {
+    a.style.color = a.getAttribute('href') === '#' + current ? '#2563EB' : '';
+  });
+});
+</script>
+</body>
+</html>
